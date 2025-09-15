@@ -76,7 +76,7 @@ There was this to-do but it seems to have never been completed? [state.cpp](http
 
 In turn, you get what I get above, affecting *every* TOML file in that directory. There goes your `environments.toml`, `groups.toml`, `modules.toml`, `nevras.toml`, `packages.toml` and `system.toml`. Amazing.
 
-## Okay, so how do I fix this?
+## Okay, so, how do I fix this?
 
 Simple, you basically go to every TOML and add the `version = "1.0"` and their respective empty table to it, and it'll regenerate. The only exception to this rule *kinda*, is system.toml where you'll need to provide an `rpmdb_cookie`, but from what me and a friend have found, this could be *any* bullshit value. After all of this, just run `sudo dnf update` again and it'll start correctly writing into the files again and repopulate everything, putting in the correct values. Don't worry, your aren't resetting your packages or anything like that, just basically having the TOML repopulate to correctly track everything again.
 
@@ -92,7 +92,7 @@ version = "1.0"
 ```
 
 groups.toml
-```
+```toml
 version = "1.0"
 
 [groups]
